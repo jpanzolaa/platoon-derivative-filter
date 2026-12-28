@@ -1,5 +1,7 @@
 # platoon-derivative-filter
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25703050.svg)](https://doi.org/10.5281/zenodo.25703050)
+
 Code and data for the study *Fractional orders or derivative filter? What improves PID control of constant-distance robot platoons with local sensing* (John Petearson Anzola Anzola, Fundación Universitaria Los Libertadores).
 
 Differential-drive robots follow each other using only the measured range and bearing to the robot in front. The study separates the effect of the fractional orders of a PID from the effect of its derivative filter.
