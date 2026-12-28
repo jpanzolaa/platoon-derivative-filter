@@ -1,0 +1,143 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+  info [
+    "FOPID vs PID vs Nonlinear Mobile Robot Platoon Validation (N=6)"
+  ]
+  title "Platoon FOPID Cross-Validation"
+  basicTimeStep 10
+  contactProperties [
+    ContactProperties {
+      material1 "default"
+      material2 "default"
+      coulombFriction [0.9]
+      bounce 0.0
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.57735 0.57735 0.57735 2.0944
+  position 0 0 3.2
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 4 4
+  floorTileSize 0.5 0.5
+}
+
+DEF PLATOON_SUPERVISOR Robot {
+  name "platoon_supervisor"
+  supervisor TRUE
+  controller "platoon_v2_supervisor"
+  children [
+    Emitter {
+      name "sup_emitter"
+      channel 1
+    }
+    Receiver {
+      name "sup_receiver"
+      channel 100
+    }
+  ]
+}
+
+DEF ROBOT_1 E-puck {
+  translation 0 0 0
+  rotation 0 0 1 1.10715
+  name "robot_1"
+  controller "platoon_v2_robot"
+  controllerArgs ["--id", "1"]
+}
+DEF ROBOT_2 E-puck {
+  translation -0.0894 -0.1789 0
+  rotation 0 0 1 1.10715
+  name "robot_2"
+  controller "platoon_v2_robot"
+  controllerArgs ["--id", "2"]
+  turretSlot [
+    Receiver {
+      name "rel_receiver"
+      channel 2
+    }
+    Emitter {
+      name "telemetry_emitter"
+      channel 100
+    }
+  ]
+}
+DEF ROBOT_3 E-puck {
+  translation -0.1789 -0.3578 0
+  rotation 0 0 1 1.10715
+  name "robot_3"
+  controller "platoon_v2_robot"
+  controllerArgs ["--id", "3"]
+  turretSlot [
+    Receiver {
+      name "rel_receiver"
+      channel 3
+    }
+    Emitter {
+      name "telemetry_emitter"
+      channel 100
+    }
+  ]
+}
+DEF ROBOT_4 E-puck {
+  translation -0.2683 -0.5367 0
+  rotation 0 0 1 1.10715
+  name "robot_4"
+  controller "platoon_v2_robot"
+  controllerArgs ["--id", "4"]
+  turretSlot [
+    Receiver {
+      name "rel_receiver"
+      channel 4
+    }
+    Emitter {
+      name "telemetry_emitter"
+      channel 100
+    }
+  ]
+}
+DEF ROBOT_5 E-puck {
+  translation -0.3578 -0.7155 0
+  rotation 0 0 1 1.10715
+  name "robot_5"
+  controller "platoon_v2_robot"
+  controllerArgs ["--id", "5"]
+  turretSlot [
+    Receiver {
+      name "rel_receiver"
+      channel 5
+    }
+    Emitter {
+      name "telemetry_emitter"
+      channel 100
+    }
+  ]
+}
+DEF ROBOT_6 E-puck {
+  translation -0.4472 -0.8944 0
+  rotation 0 0 1 1.10715
+  name "robot_6"
+  controller "platoon_v2_robot"
+  controllerArgs ["--id", "6"]
+  turretSlot [
+    Receiver {
+      name "rel_receiver"
+      channel 6
+    }
+    Emitter {
+      name "telemetry_emitter"
+      channel 100
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+outputs/v3/webots/
+frames/
+.*.wbproj
+*.log

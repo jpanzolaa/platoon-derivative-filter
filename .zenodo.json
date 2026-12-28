@@ -1,0 +1,8 @@
+{
+  "title": "platoon-derivative-filter: fractional orders and derivative filter in PID control of robot platoons with local sensing",
+  "description": "Code and data for the study 'Fractional orders or derivative filter? What improves PID control of constant-distance robot platoons with local sensing'. Includes the platoon simulator, the common tuning procedure, the noise, length, delay, curvature and slow-sensor studies, the error-propagation analysis, and the Webots worlds, controllers and logged poses.",
+  "upload_type": "software",
+  "license": "MIT",
+  "keywords": ["fractional-order PID", "derivative filter", "mobile robot platooning", "string stability", "controller comparison", "Webots"],
+  "creators": [{"name": "Anzola Anzola, John Petearson", "orcid": "0000-0001-8503-5410"}]
+}
